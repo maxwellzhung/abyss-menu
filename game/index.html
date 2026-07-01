@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="吃豆人式 Roguelike 迷宫生存小游戏。">
+  <title>轮回吞噬者：深渊菜单</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hud" aria-label="游戏状态">
+      <div>
+        <strong>轮回吞噬者：深渊菜单</strong>
+        <span id="phase">第 1 层 / 普通节点</span>
+      </div>
+      <div class="stats">
+        <span id="hp">机会 3/3</span>
+        <span id="hunger">饥饿 █████</span>
+        <span id="gold">金币 0</span>
+        <span id="shards">碎片 0</span>
+      </div>
+    </section>
+
+    <section class="playfield">
+      <canvas id="game" width="960" height="640" aria-label="游戏画面"></canvas>
+      <aside class="panel">
+        <div class="meter">
+          <span>元素胃囊</span>
+          <div id="elementSlots" class="slots"></div>
+        </div>
+        <div id="combo" class="combo">寻找元素球，进入 6 秒反杀。</div>
+        <div id="relics" class="relics" aria-label="遗物"></div>
+        <div class="controls">
+          <button id="startBtn" type="button">开始新轮回</button>
+          <button id="pauseBtn" type="button">暂停</button>
+          <button id="continueBtn" type="button">继续存档</button>
+          <button id="soundBtn" type="button">音效 开</button>
+          <button id="helpBtn" type="button">教程</button>
+          <button id="resetBtn" type="button">重置存档</button>
+        </div>
+        <div id="log" class="log"></div>
+      </aside>
+    </section>
+
+    <section id="choiceLayer" class="choice hidden" aria-live="polite"></section>
+    <section id="touchPad" class="touch-pad" aria-label="移动控制">
+      <button type="button" data-dir="up">上</button>
+      <button type="button" data-dir="left">左</button>
+      <button type="button" data-dir="down">下</button>
+      <button type="button" data-dir="right">右</button>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
